@@ -1,0 +1,14 @@
+{
+  "name": "hcp-interaction-portal",
+  "version": "1.0.0",
+  "description": "Full-stack enterprise CRM portal for Medical Representatives to log HCP interactions using LangGraph and FastAPI.",
+  "scripts": {
+    "install:all": "npm install --prefix frontend && pip install -r backend/requirements.txt",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "uvicorn app.main:app --app-dir backend --reload --port 8000",
+    "dev": "npx concurrently -n \"VITE,FASTAPI\" -c \"blue,green\" \"npm run dev:frontend\" \"npm run dev:backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
